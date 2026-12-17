@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Champions Olympiad – Grade 8</title>
+<style>
+:root{--navy:#102d62;--blue:#2458a0;--gold:#e5ad37;--ink:#17243a;--muted:#64748b;--line:#dce3ee;--paper:#fff;--soft:#f2f6fc;--green:#d7f5df;--red:#ffe1e1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eaf1fb,#fff8e8);font-family:Arial,sans-serif;color:var(--ink);padding:18px}
+main{max-width:760px;margin:auto}.hero{background:linear-gradient(130deg,#102d62,#2458a0 65%,#a66b16);color:white;border-radius:20px;padding:26px 18px;text-align:center;box-shadow:0 10px 30px #102d6222}
+.hero .icons{font-size:38px}.gold{color:#ffdc77;letter-spacing:2px;font-weight:bold;font-size:12px}.hero h1{font-size:clamp(30px,7vw,48px);margin:9px 0 2px}.hero p{margin:7px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 4px 14px #18365c0a}.stat{text-align:center}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:25px}.track{height:9px;background:#dfe6f0;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:var(--gold);transition:width .25s}
+button{font:inherit;cursor:pointer;border:0}.primary{background:var(--blue);color:#fff;border-radius:11px;padding:13px 18px;font-weight:bold;width:100%;margin-top:14px}.secondary{background:#eef3fb;color:var(--blue);border:1px solid #cbd8eb;border-radius:10px;padding:9px 12px;font-weight:bold}
+h2{margin:5px 0 10px}.center{text-align:center}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}.tile{background:var(--soft);border-radius:10px;padding:12px;font-size:14px}.hidden{display:none!important}
+.option{display:block;text-align:left;width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin-top:9px;background:#f8faff;color:var(--ink)}.option:disabled{opacity:1}.correct{background:var(--green)!important;border:2px solid #26934d!important;color:#14532d!important}.wrong{background:var(--red)!important;border:2px solid #d44!important;color:#8b1d1d!important}
+.passage{background:#f3f6fb;border-left:4px solid var(--gold);padding:14px;border-radius:9px;line-height:1.7;margin-top:14px;font-size:14px}.teacher{border:2px dashed var(--gold);background:#fffaf0}.feedback{font-weight:bold;margin-top:13px;line-height:1.5;min-height:24px}.stars{color:#d69a16;letter-spacing:2px}.footer{text-align:center;color:var(--muted);font-size:12px;margin:18px 0}
+@media(max-width:480px){body{padding:10px}.panel{padding:12px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<header class="hero"><div class="icons">🏆 🥇 🏅</div><div class="gold">THE ENGLISH OLYMPIC GAMES</div><h1>CHAMPIONS</h1><div style="font-size:21px;font-weight:bold">OLYMPIAD</div><p>GRADE 8 • THINK • LEARN • ACHIEVE!</p></header>
+<section class="stats">
+ <div class="panel stat"><small>SCORE / النقاط</small><strong id="score">0</strong></div>
+ <div class="panel stat"><small>STARS / النجوم</small><strong class="stars" id="stars">☆☆☆☆☆☆☆☆</strong></div>
+ <div class="panel stat"><small>LEVEL / المرحلة</small><strong id="level">1/4</strong></div>
+</section>
+<div class="muted" style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>Olympic progress</span><span id="progressText">0%</span></div><div class="track"><div class="fill" id="progress"></div></div>
+<section id="welcome" class="panel center" style="margin-top:15px">
+ <div style="font-size:48px">🏃‍♀️🏃‍♂️</div><h2>Welcome, English Champions!</h2>
+ <p class="muted" dir="rtl">أهلاً بكم في أولمبياد اللغة الإنجليزية! اجتازوا أربع مراحل واجمعوا النقاط والنجوم.</p>
+ <div class="grid"><div class="tile">✏️ Sentence Completion</div><div class="tile">📖 Reading Challenge</div><div class="tile">🧠 Grammar Champions</div><div class="tile">🏆 Final Challenge</div></div>
+ <p>Each correct answer = <b>10 points</b></p><p class="muted" style="font-size:13px" dir="rtl">تحتاج إلى 3 إجابات صحيحة على الأقل لفتح المرحلة التالية.</p>
+ <label style="display:block;text-align:left;font-size:13px;margin-top:12px">Your name / اسم الطالب (اختياري)<input id="studentName" maxlength="40" placeholder="Enter your name" style="display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin-top:6px"></label>
+ <button class="primary" id="start">START THE OLYMPIAD 🚀</button>
+</section>
+<section id="game" class="panel hidden" style="margin-top:15px">
+ <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px"><b id="stageName"></b><span id="questionCount" class="muted">Question 1/5</span></div>
+ <div class="track" style="margin-top:12px"><div class="fill" id="qfill"></div></div>
+ <div id="passage" class="passage hidden"></div><h3 id="question" style="line-height:1.4"></h3><div id="options"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div><button id="next" class="primary hidden">NEXT QUESTION →</button>
+</section>
+<section id="result" class="panel center hidden" style="margin-top:15px">
+ <div id="resultMedal" style="font-size:48px">🥇</div><h2 id="resultTitle">Amazing!</h2><p class="muted" id="resultMessage"></p>
+ <div id="stageScore" style="font-size:30px;font-weight:bold;margin:12px">40/50</div><div id="stageStars" class="stars" style="font-size:25px"></div>
+ <button id="continue" class="primary">CONTINUE →</button><div id="finalDetails" class="muted" style="font-size:13px;margin-top:12px"></div>
+</section>
+<section class="panel" style="margin-top:15px">
+ <button class="secondary" id="teacherToggle">👩‍🏫 Teacher Mode: OFF</button>
+ <div id="teacherPanel" class="teacher panel hidden" style="margin-top:12px">
+  <b>Teacher Dashboard / لوحة المعلمة</b><p class="muted" style="font-size:13px" dir="rtl">اعرضي مفتاح الإجابات أو أعيدي اللعبة. هذا الوضع ليس محمياً بكلمة مرور.</p>
+  <button class="secondary" id="showAnswers">Show Answer Key</button> <button class="secondary" id="reset">Reset Game ↻</button><div id="teacherAnswers" class="hidden" style="font-size:13px;line-height:1.6;margin-top:12px"></div>
+ </div>
+</section>
+<div class="footer">🏅 CHAMPIONS OLYMPIAD • GRADE 8 • GOOD LUCK!</div>
+</main>
+<script>
+const stages=[
+{name:"🥇 LEVEL 1: SENTENCE COMPLETION",qs:[
+["My sister _____ English every day.",["study","studies","studying","is study"],1,"My sister studies English every day."],
+["We _____ to school yesterday.",["go","goes","went","going"],2,"Went is the past form of go."],
+["There _____ many books on the table.",["is","are","am","be"],1,"Use are with plural nouns."],
+["I am interested _____ learning languages.",["on","at","in","for"],2,"The correct expression is interested in."],
+["If it rains, we _____ at home.",["stay","will stay","stayed","staying"],1,"First conditional: If + present, will + verb."]]},
+{name:"🥈 LEVEL 2: READING CHALLENGE",passage:"<b>A School Project That Changed Everything</b><br>Last month, a group of students started a project to help their community. They collected plastic bottles and old paper from their neighbourhood. First, they placed recycling boxes around the school. Then, they invited their families to participate. At the end of the month, they had collected hundreds of bottles. The students were proud because they had helped protect the environment. Their teacher encouraged them to continue the project throughout the year.",qs:[
+["What is the passage mainly about?",["A sports competition","A recycling project","A school trip","A birthday party"],1,"The students started a recycling project."],
+["When did the students start the project?",["Last month","Last year","Yesterday","Next week"],0,"The passage says: Last month."],
+["What did they collect?",["Food and clothes","Books and toys","Plastic bottles and old paper","Water and food"],2,"They collected plastic bottles and old paper."],
+["Why were the students proud?",["They won a race","They helped protect the environment","They travelled abroad","They finished their exams"],1,"They helped protect the environment."],
+["The word 'they' in 'they collected hundreds of bottles' refers to:",["The families","The teachers","The students","The neighbours"],2,"They refers to the students."]]},
+{name:"🥉 LEVEL 3: GRAMMAR CHAMPIONS",qs:[
+["Choose the correct sentence.",["She don’t like coffee.","She doesn’t likes coffee.","She doesn’t like coffee.","She not like coffee."],2,"Doesn’t + base verb."],
+["Look! The children _____ football now.",["play","plays","are playing","played"],2,"Now indicates present progressive."],
+["Which sentence is in the future?",["I visit my aunt.","I visited my aunt.","I am visiting my aunt yesterday.","I will visit my aunt tomorrow."],3,"Will + base verb expresses the future."],
+["Choose the correct question.",["Where you live?","Where do you live?","Where does you live?","Where are live you?"],1,"Where + do + subject + base verb."],
+["Ali is taller _____ his brother.",["then","that","than","as"],2,"Use than in comparisons."]]},
+{name:"🏆 LEVEL 4: FINAL OLYMPIC CHALLENGE",qs:[
+["Choose the correct word: I was tired, _____ I finished my homework.",["because","but","although","or"],1,"But shows contrast."],
+["The book _____ by my teacher last week.",["gives","gave","was given","is giving"],2,"Past passive: was/were + past participle."],
+["Which word is closest in meaning to 'brave'?",["Afraid","Courageous","Lazy","Weak"],1,"Brave means courageous."],
+["Choose the correct sentence.",["If I had time, I would travel.","If I have time, I would travelled.","If I had time, I will travelled.","If I has time, I travel."],0,"Second conditional: If + past simple, would + verb."],
+["Why does Maya practise? 'Maya practises every day because she wants to improve.'",["Because she is bored","Because she wants to improve","Because her friend asked","Because she has no homework"],1,"She practises to improve."]]}
+];
+let stage=0,qi=0,score=0,stars=0,locked=false,answers=[],student="";
+const $=id=>document.getElementById(id);
+function beep(type){try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=type==="good"?660:type==="bad"?180:950;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.25);o.start();o.stop(c.currentTime+.26);o.onended=()=>c.close()}catch(e){}}
+function stats(){ $("score").textContent=score;$("stars").textContent="★".repeat(stars)+"☆".repeat(8-stars);$("level").textContent=(stage+1)+"/4";let p=stage*25+qi*5;$("progress").style.width=Math.min(100,p)+"%";$("progressText").textContent=Math.min(100,p)+"%"}
+function start(){student=$("studentName").value.trim();stage=qi=score=stars=0;answers=[];$("welcome").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");stats();render()}
+function render(){locked=false;let s=stages[stage],q=s.qs[qi];$("stageName").textContent=s.name;$("questionCount").textContent="Question "+(qi+1)+"/5";$("qfill").style.width=qi*20+"%";$("passage").innerHTML=s.passage||"";$("passage").classList.toggle("hidden",!s.passage);$("question").textContent=q[0];$("options").innerHTML="";q[1].forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("options").appendChild(b)});$("feedback").textContent="";$("next").classList.add("hidden")}
+function choose(i){if(locked)return;locked=true;let q=stages[stage].qs[qi],ok=i===q[2];answers.push({stage,qi,ok});$("options").querySelectorAll("button").forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add("correct");if(j===i&&!ok)b.classList.add("wrong")});if(ok){score+=10;beep("good");$("feedback").textContent="🌟 EXCELLENT! +10 points! "+q[3]}else{beep("bad");$("feedback").textContent="Not quite! Correct answer: "+q[1][q[2]]+". "+q[3]}$("next").classList.remove("hidden");$("next").textContent=qi===4?"SEE YOUR RESULTS →":"NEXT QUESTION →";stats()}
+function finish(){ $("game").classList.add("hidden");$("result").classList.remove("hidden");let n=answers.filter(x=>x.stage===stage&&x.ok).length,st=n>=4?3:n>=3?2:n>=2?1:0;stars=Math.min(8,stars+st);$("resultMedal").textContent=n>=4?"🥇":n>=3?"🥈":n>=2?"🥉":"🏅";$("resultTitle").textContent=n>=4?"GOLD MEDAL!":n>=3?"SILVER MEDAL!":n>=2?"BRONZE MEDAL!":"KEEP TRAINING, CHAMPION!";$("resultMessage").textContent=n>=3?"Fantastic work! You unlocked the next level.":"Good effort! Review and try this level again."; $("stageScore").textContent=n*10+"/50 points";$("stageStars").textContent="★".repeat(st)+"☆".repeat(3-st);$("continue").textContent=stage===3?"FINISH OLYMPIAD 🏆":n>=3?"UNLOCK NEXT LEVEL →":"TRY THIS LEVEL AGAIN ↻";$("finalDetails").textContent="";$("continue").onclick=()=>{if(stage===3){$("resultTitle").textContent="YOU ARE AN ENGLISH CHAMPION!";$("resultMedal").textContent="🏆";$("resultMessage").textContent=(student?student+", ":"")+"You completed the entire Olympiad!";$("stageScore").textContent=score+"/200 points";$("stageStars").textContent="★".repeat(st)+"☆".repeat(8-st);$("continue").textContent="PLAY AGAIN ↻";$("finalDetails").textContent="Your score is shown on this device. Take a screenshot to share it with your teacher."; $("continue").onclick=start;beep("win");$("progress").style.width="100%";$("progressText").textContent="100%";return}if(n>=3){stage++;qi=0;stats();$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}else{qi=0;answers=answers.filter(x=>x.stage!==stage);$("result").classList.add("hidden");$("game").classList.remove("hidden");render()}};stats();if(n>=3)beep("win")}
+$("start").onclick=start;$("next").onclick=()=>{if(qi<4){qi++;render()}else finish()};
+$("teacherToggle").onclick=()=>{$("teacherPanel").classList.toggle("hidden");$("teacherToggle").textContent="👩‍🏫 Teacher Mode: "+($("teacherPanel").classList.contains("hidden")?"OFF":"ON")};
+$("showAnswers").onclick=()=>{let out="";stages.forEach(s=>{out+="<h3>"+s.name+"</h3>";s.qs.forEach((q,i)=>out+=(i+1)+". "+q[0]+"<br><b>"+q[1][q[2]]+"</b><br><span class='muted'>"+q[3]+"</span><br><br>")});$("teacherAnswers").innerHTML=out;$("teacherAnswers").classList.toggle("hidden")};
+$("reset").onclick=()=>{if(confirm("Reset the whole Olympiad?")){$("teacherPanel").classList.add("hidden");$("teacherToggle").textContent="👩‍🏫 Teacher Mode: OFF";$("teacherAnswers").classList.add("hidden");$("game").classList.add("hidden");$("result").classList.add("hidden");$("welcome").classList.remove("hidden");stage=qi=score=stars=0;answers=[];stats()}};
+</script></body></html>
